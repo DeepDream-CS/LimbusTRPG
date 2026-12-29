@@ -535,6 +535,8 @@
 
     // 2. 按排线顺序逐条执行玩家动作
     let teamCritUncap = false;
+    const resShieldApplied = new Set();
+    const resHealApplied = new Set();
     S.wires.forEach((w, orderIdx) => {
       const p = S.players.find(x => x.id === w.playerId);
       if (!p || isDown(p) || isStaggered(p)) return;
@@ -565,13 +567,15 @@
         return;
       }
 
-      // 共鸣即时个人收益（怠惰加盾、色欲回血）
+      // 共鸣即时个人收益（怠惰加盾、色欲回血：双槽角色每回合限触发 1 次，防止纯色双槽重复叠盾）
       const rStat = meta.sin ? resMap.get(meta.sin) : null;
-      if (rStat?.shield) {
+      if (rStat?.shield && !resShieldApplied.has(p.id)) {
+        resShieldApplied.add(p.id);
         p.shield += rStat.shield;
         roundLog.push(`【#${orderIdx + 1} 共鸣】${p.name} 因怠惰共鸣获得 ${rStat.shield} 点护盾`);
       }
-      if (rStat?.lustHeal) {
+      if (rStat?.lustHeal && !resHealApplied.has(p.id)) {
+        resHealApplied.add(p.id);
         const lowAlly = livePlayers().slice().sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp))[0] || p;
         healPlayer(lowAlly, rStat.lustHeal, roundLog);
       }
@@ -622,6 +626,7 @@
 
       let foePwrCut = 0, fixedRoll = null, marginCap = teamCritUncap ? 6 : 3, minMargin = 0, doubleMargin = false, unlimitMargin = false;
       let ignoreResist = false, ignoreShield = false, staggerBoost = 0;
+      let spentShieldGranted = false;
 
       for (const t of traits) {
         const st = t.stats || {};
@@ -640,7 +645,9 @@
         }
         if (st.spendPool) {
           let spent = 0;
-          const order = SIN_ORDER.slice().sort((a, b) => (a === p.spectrum.core ? 1 : -1) - (b === p.spectrum.core ? 1 : -1));
+          const order = SIN_ORDER
+            .filter(sk => !st.spendPool.excludeSin || sk !== st.spendPool.excludeSin)
+            .sort((a, b) => (a === p.spectrum.core ? 1 : -1) - (b === p.spectrum.core ? 1 : -1));
           for (const sk of order) {
             while (spent < st.spendPool.max && S.sinPool[sk] > 0) {
               S.sinPool[sk]--; spent++;
@@ -650,7 +657,10 @@
             extraPwr += spent * (st.spendPool.perPower || 0);
             extraDmg += spent * (st.spendPool.perDmg || 0);
             if (st.spendPool.perHeal) healPlayer(p, spent * st.spendPool.perHeal, roundLog);
-            if (p.passive?.stats?.spendSinShield) p.shield += p.passive.stats.spendSinShield;
+            if (p.passive?.stats?.spendSinShield && !spentShieldGranted) {
+              spentShieldGranted = true;
+              p.shield += p.passive.stats.spendSinShield;
+            }
             roundLog.push(`  ▸ 【${t.label}】消耗 ${spent} 颗罪孽碎片强化本次行动`);
           }
         }

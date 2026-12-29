@@ -60,8 +60,8 @@ const SIN_DEFINITIONS = {
 /* 当回合【罪孽共鸣】：全队同回合打出 ≥2 同色触发共鸣，≥3 同色触发完全共鸣 */
 const SIN_RESONANCE = {
   wrath:    { base: "本次伤害 +2", full: "本次伤害 +4", stats: { dmg: 2 }, fullStats: { dmg: 4 } },
-  lust:     { base: "出招者或最低血队友恢复 2 HP", full: "恢复 4 HP", stats: { lustHeal: 2 }, fullStats: { lustHeal: 4 } },
-  sloth:    { base: "出招者立即获得 3 点本回合护盾", full: "获得 5 点本回合护盾", stats: { shield: 3 }, fullStats: { shield: 5 } },
+  lust:     { base: "出招者或最低血队友恢复 2 HP（每人每轮限 1 次）", full: "恢复 4 HP（每人每轮限 1 次）", stats: { lustHeal: 2 }, fullStats: { lustHeal: 4 } },
+  sloth:    { base: "出招者立即获得 3 点本回合护盾（每人每轮限 1 次）", full: "获得 5 点本回合护盾（每人每轮限 1 次）", stats: { shield: 3 }, fullStats: { shield: 5 } },
   gluttony: { base: "公共罪孽池额外 +1 颗本色碎片", full: "额外 +2 颗本色碎片", stats: { extraSin: 1 }, fullStats: { extraSin: 2 } },
   gloom:    { base: "所指目标本回合所有意图威力 -1（同目标取最高）", full: "所有意图威力 -2", stats: { foePowerDown: 1 }, fullStats: { foePowerDown: 2 } },
   pride:    { base: "本次拼点威力 +1", full: "本次拼点威力 +2", stats: { power: 1 }, fullStats: { power: 2 } },
@@ -143,8 +143,8 @@ const DEFENSE_TYPES = {
   },
   evade: {
     key: "evade", label: "闪避", attr: "灵巧",
-    formula: "投 1D6 + 灵巧 ≥ 敌方威力 则无伤连闪",
-    effect: "投 1D6 + 灵巧 对抗敌方意图威力：大于或等于则完全无伤躲避，且保留该点数自动对本回合后续打向你的单方面攻击继续判定闪避；若小于则全额承受敌方基础伤害（不加差值）。"
+    formula: "投 1D6 + 灵巧 + 1 ≥ 敌方威力 则无伤连闪",
+    effect: "投 1D6 + 灵巧 + 1 对抗敌方意图威力：大于或等于则完全无伤躲避，且保留该点数自动对本回合后续打向你的单方面攻击继续判定闪避；若小于则全额承受敌方基础伤害（不加差值）。"
   },
   counter: {
     key: "counter", label: "反击", attr: "力量",
@@ -235,12 +235,12 @@ const SIN_TRAITS = {
     ],
     core: [
       { id: "gl_c1", label: "暴食熔炉", effect: "打出时往公共罪孽池额外产出 2 颗主导罪孽颜色的碎片", stats: { gainCoreSin: 2 } },
-      { id: "gl_c2", label: "吞吃入腹", effect: "抹除目标 1 条增益意图或其全部护盾并恢复你 5 HP；若皆无则本次伤害 +3", stats: { eatBuffOrShield: { heal: 5, altDmg: 3 } } },
+      { id: "gl_c2", label: "吞吃入腹", effect: "本次拼点威力 +1；抹除目标 1 条增益意图或其全部护盾并恢复你 5 HP；若皆无则本次伤害 +3", stats: { power: 1, eatBuffOrShield: { heal: 5, altDmg: 3 } } },
       { id: "gl_c3", label: "腐蚀胃液", effect: "命中后，目标本回合受到的所有后续伤害 +2", stats: { foeVuln: 2 } }
     ],
     ace: [
       { id: "gl_a1", label: "饕餮盛宴", effect: "若此击击杀目标或破坏部位，恢复 6 HP 并产 3 颗主导色碎片；否则本次伤害 +4", stats: { onKillOrStagger: { heal: 6, coreSin: 3, altDmgIfNoKill: 4 } } },
-      { id: "gl_a2", label: "暴食倾泻", effect: "自动消耗公共池最多 2 颗非本命杂色碎片，每颗使本次伤害 +3、你恢复 2 HP", stats: { spendPool: { max: 2, perPower: 0, perDmg: 3, perHeal: 2 } } }
+      { id: "gl_a2", label: "暴食倾泻", effect: "自动消耗公共池最多 2 颗任意碎片（含暴食），每颗使本次拼点威力 +1、伤害 +2、你恢复 2 HP", stats: { spendPool: { max: 2, perPower: 1, perDmg: 2, perHeal: 2 } } }
     ],
     passive: [
       { id: "gl_p1", label: "应急储备", effect: "战斗第 1 回合开始时，自动往公共罪孽池放入 1 颗你的主导罪孽碎片", stats: { battleStartSin: 1 } },
@@ -311,15 +311,15 @@ const SIN_TRAITS = {
       { id: "en_c3", label: "连锁闪电", effect: "命中后对目标追加 2 点伤害，并对另一名敌人/部位造成 3 点伤害", stats: { dmg: 2, splashOne: 3 } }
     ],
     ace: [
-      { id: "en_a1", label: "超电磁炮", effect: "消耗公共池最多 2 颗碎片，每颗使本次拼点威力 +1、伤害 +3（满额 +2威力/+6伤）", stats: { spendPool: { max: 2, perPower: 1, perDmg: 3, perHeal: 0 } } },
+      { id: "en_a1", label: "超电磁炮", effect: "消耗公共池最多 2 颗非嫉妒碎片，每颗使本次拼点威力 +1、伤害 +2（满额 +2威力/+4伤）", stats: { spendPool: { max: 2, excludeSin: "envy", perPower: 1, perDmg: 2, perHeal: 0 } } },
       { id: "en_a2", label: "嫉恨追猎", effect: "若目标当前剩余 HP 数字高于你，本次拼点威力 +1 且伤害 +4", stats: { cond: "foeHpAboveSelf", power: 1, dmg: 4 } }
     ],
     passive: [
-      { id: "en_p1", label: "静电回路", effect: "每当你在技能中消耗罪孽碎片（含开 E.G.O），你立即获得 3 点本回合护盾", stats: { spendSinShield: 3 } },
+      { id: "en_p1", label: "静电回路", effect: "每当你在一个技能或 E.G.O 中消耗罪孽碎片时（单次行动限触发 1 次），立即获得 3 点本回合护盾", stats: { spendSinShield: 3 } },
       { id: "en_p2", label: "争锋之心", effect: "对当前 HP 高于你的敌人进行拉线拼点时，伤害额外 +1", stats: { higherHpDmg: 1 } }
     ],
     egoZayin: [
-      { id: "en_e1", name: "不甘", effect: "命中后为全队所有后手行动提供本回合拼点威力 +2、伤害 +2", stats: { teamNextBuff: { power: 2, dmg: 2 } }, },
+      { id: "en_e1", name: "不甘", effect: "命中后为全队所有后手行动提供本回合拼点威力 +2、伤害 +2", stats: { teamNextBuff: { power: 2, dmg: 2 } } },
       { id: "en_e2", name: "怨妒", effect: "本次拼点改用你最高属性，命中后对敌方全体各追加 3 点无视耐性伤害", stats: { useBestAttr: true, splashAllTrue: 3 } }
     ]
   }
@@ -390,7 +390,7 @@ const WORKSHOP_WEAPONS = [
   { id: "wp_liu", name: "配重冲击改造", cost: 300, effect: "你的【打击】技能基础伤害 +1", stats: { modeDmg: { strike: 1 } } },
   { id: "wp_seven", name: "穿刺锋尖改造", cost: 300, effect: "你的【突刺】技能基础伤害 +1", stats: { modeDmg: { pierce: 1 } } },
   { id: "wp_wcorp", name: "蓄能发力机构", cost: 500, effect: "你的三技能基础伤害 +2", stats: { s3Dmg: 2 } },
-  { id: "wp_rcorp", name: "轻量化平衡组件", cost: 600, effect: "你的二技能拼点威力 +1", stats: { s2Power: 1 } },
+  { id: "wp_rcorp", name: "轻量化平衡组件", cost: 450, effect: "你的二技能拼点威力 +1", stats: { s2Power: 1 } },
   { id: "wp_zwei", name: "重型护手加固", cost: 450, effect: "最大生命值 +4，且守备技能数值 +1", stats: { maxHpBonus: 4, defBonus: 1 } }
 ];
 
@@ -469,15 +469,16 @@ const PRESET_ENCOUNTERS = [
     rewardNote: "镇压奖励：每人 5 纺锤 + 提取 HE 级 E.G.O【魔弹】",
     enemies: [
       {
-        name: "魔弹射手·本体", role: "boss_body", maxHp: 84, hasStagger: true, staggerLine: 42, breakStaggersBody: false,
+        name: "魔弹射手·本体", role: "boss_body", maxHp: 150, hasStagger: true, staggerLine: 75, breakStaggersBody: false,
         resists: { sloth: "weak", wrath: "weak", pierce: "endure", pride: "endure" },
         intents: [
           { name: "黑焰近身砸击", cycle: "all", kind: "attack", power: 8, dmg: 6, winPressure: 0, unbreakable: false, buffPowerNext: 0, note: "" },
-          { name: "精准狙击", cycle: "all", kind: "attack", power: 10, dmg: 8, winPressure: 1, unbreakable: false, buffPowerNext: 0, note: "拼赢使目标压力+1" }
+          { name: "黑焰横扫", cycle: "all", kind: "attack", power: 9, dmg: 6, winPressure: 0, unbreakable: false, buffPowerNext: 0, note: "" },
+          { name: "精准狙击", cycle: "all", kind: "attack", power: 11, dmg: 8, winPressure: 1, unbreakable: false, buffPowerNext: 0, note: "拼赢使目标压力+1" }
         ]
       },
       {
-        name: "魔弹·第七发黑焰枪管（部位）", role: "boss_part", maxHp: 34, hasStagger: false, staggerLine: 0, breakStaggersBody: true,
+        name: "魔弹·第七发黑焰枪管（部位）", role: "boss_part", maxHp: 72, hasStagger: false, staggerLine: 0, breakStaggersBody: true,
         resists: { strike: "weak", envy: "weak" },
         intents: [
           { name: "装填黑焰", cycle: "odd", kind: "buff", power: 0, dmg: 0, winPressure: 0, unbreakable: false, buffPowerNext: 2, note: "单数轮装填：下轮魔弹威力+2" },
@@ -676,7 +677,7 @@ function buildData() {
   const defense = {
     type: defDef.key, label: defDef.label, attr: defDef.attr,
     sin: defSin, sinLabel: defSin ? SIN_LABELS[defSin] : null,
-    bonus: (state.attrs[defDef.attr] || 1) + defBonus,
+    bonus: (state.attrs[defDef.attr] || 1) + (defDef.key === "evade" ? 1 : 0) + defBonus,
     counterDmg: defDef.key === "counter" ? (state.attrs.力量 || 1) + 3 + defBonus : 0,
     effect: defDef.effect
   };

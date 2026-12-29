@@ -1,0 +1,1244 @@
+{
+  "evTable": [
+    {
+      "card": "暴怒·攻击大(愤怒+破釜+怒焰,打击)",
+      "dc8": {
+        "hitProb": 0.6666666666666666,
+        "anyHitProb": 0.6666666666666666,
+        "totalDmg": 15,
+        "expHeal": -3
+      },
+      "dc10": {
+        "hitProb": 0.3333333333333333,
+        "anyHitProb": 0.33333333333333326,
+        "totalDmg": 7.166666666666666,
+        "expHeal": -3
+      },
+      "dc12": {
+        "hitProb": 0,
+        "anyHitProb": 0,
+        "totalDmg": 0,
+        "expHeal": -3
+      }
+    },
+    {
+      "card": "色欲·攻击大(执念+渴望+独占,打击)",
+      "dc8": {
+        "hitProb": 0.8333333333333333,
+        "anyHitProb": 0.8333333333333333,
+        "totalDmg": 14.166666666666666,
+        "expHeal": 0
+      },
+      "dc10": {
+        "hitProb": 0.5,
+        "anyHitProb": 0.5,
+        "totalDmg": 8,
+        "expHeal": 0
+      },
+      "dc12": {
+        "hitProb": 0.16666666666666666,
+        "anyHitProb": 0.16666666666666663,
+        "totalDmg": 2.4999999999999996,
+        "expHeal": 0
+      }
+    },
+    {
+      "card": "怠惰·反击大(龟缩+以静+倾泻,满壳空组)",
+      "dc8": {
+        "hitProb": 0.9999999999999999,
+        "anyHitProb": 0.9999999999999999,
+        "totalDmg": 26.499999999999996,
+        "expHeal": 0
+      },
+      "dc10": {
+        "hitProb": 0.8333333333333333,
+        "anyHitProb": 0.8333333333333333,
+        "totalDmg": 20.833333333333332,
+        "expHeal": 0
+      },
+      "dc12": {
+        "hitProb": 0.5,
+        "anyHitProb": 0.5,
+        "totalDmg": 12,
+        "expHeal": 0
+      }
+    },
+    {
+      "card": "暴食·攻击大(血肉+饥不择食+消化,打击)",
+      "dc8": {
+        "hitProb": 0.5,
+        "anyHitProb": 0.5,
+        "totalDmg": 7.5,
+        "expHeal": 2.25
+      },
+      "dc10": {
+        "hitProb": 0.16666666666666666,
+        "anyHitProb": 0.16666666666666663,
+        "totalDmg": 2.333333333333333,
+        "expHeal": -2.0000000000000004
+      },
+      "dc12": {
+        "hitProb": 0,
+        "anyHitProb": 0,
+        "totalDmg": 0,
+        "expHeal": -4
+      }
+    },
+    {
+      "card": "忧郁·攻击大(腐蚀+自责+半血共鸣,打击)",
+      "dc8": {
+        "hitProb": 0.8333333333333333,
+        "anyHitProb": 0.8333333333333333,
+        "totalDmg": 15,
+        "expHeal": -3
+      },
+      "dc10": {
+        "hitProb": 0.5,
+        "anyHitProb": 0.5,
+        "totalDmg": 8.5,
+        "expHeal": -3
+      },
+      "dc12": {
+        "hitProb": 0.16666666666666666,
+        "anyHitProb": 0.16666666666666663,
+        "totalDmg": 2.6666666666666665,
+        "expHeal": -3
+      }
+    },
+    {
+      "card": "傲慢·多重攻击大(碾压+灵活,2击,打击)",
+      "dc8": {
+        "hitProb": 0.8333333333333333,
+        "anyHitProb": 0.9722222222222222,
+        "totalDmg": 13.333333333333332,
+        "expHeal": 0
+      },
+      "dc10": {
+        "hitProb": 0.5,
+        "anyHitProb": 0.75,
+        "totalDmg": 8,
+        "expHeal": 0
+      },
+      "dc12": {
+        "hitProb": 0.16666666666666666,
+        "anyHitProb": 0.30555555555555547,
+        "totalDmg": 2.6666666666666665,
+        "expHeal": 0
+      }
+    },
+    {
+      "card": "傲慢·多重攻击大(连击+灵活,3击,打击)",
+      "dc8": {
+        "hitProb": 0.8333333333333333,
+        "anyHitProb": 0.9953703703703703,
+        "totalDmg": 12.499999999999998,
+        "expHeal": 0
+      },
+      "dc10": {
+        "hitProb": 0.5,
+        "anyHitProb": 0.875,
+        "totalDmg": 7.5,
+        "expHeal": 0
+      },
+      "dc12": {
+        "hitProb": 0.16666666666666666,
+        "anyHitProb": 0.42129629629629617,
+        "totalDmg": 2.5,
+        "expHeal": 0
+      }
+    },
+    {
+      "card": "傲慢·攻击大(从容+压制+不容差错,打击)",
+      "dc8": {
+        "hitProb": 0.9999999999999999,
+        "anyHitProb": 0.9999999999999999,
+        "totalDmg": 13.999999999999996,
+        "expHeal": 0
+      },
+      "dc10": {
+        "hitProb": 0.9999999999999999,
+        "anyHitProb": 0.9999999999999999,
+        "totalDmg": 13.999999999999996,
+        "expHeal": 0
+      },
+      "dc12": {
+        "hitProb": 0.6666666666666666,
+        "anyHitProb": 0.6666666666666666,
+        "totalDmg": 9.333333333333332,
+        "expHeal": 0
+      }
+    },
+    {
+      "card": "嫉妒·攻击大(拥有+毁掉+同归,打击)",
+      "dc8": {
+        "hitProb": 0.5,
+        "anyHitProb": 0.5,
+        "totalDmg": 9,
+        "expHeal": -3
+      },
+      "dc10": {
+        "hitProb": 0.16666666666666666,
+        "anyHitProb": 0.16666666666666663,
+        "totalDmg": 2.833333333333333,
+        "expHeal": -3
+      },
+      "dc12": {
+        "hitProb": 0,
+        "anyHitProb": 0,
+        "totalDmg": 0,
+        "expHeal": -3
+      }
+    }
+  ],
+  "soloResults": {
+    "wrath_burst": {
+      "label": "暴怒·狂战强袭流",
+      "sin": "wrath",
+      "std1v1": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 4.9,
+        "ttkP05": 3,
+        "ttkP50": 4,
+        "ttkP95": 8,
+        "hpLeftMean": 89.5,
+        "hpLeftP05": 78.6,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "twin1v1": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "pack1v2": {
+        "n": 100,
+        "winRate": 95,
+        "ttkMean": 5.21,
+        "ttkP05": 3,
+        "ttkP50": 4,
+        "ttkP95": 10,
+        "hpLeftMean": 45.2,
+        "hpLeftP05": 7.1,
+        "casualtyRate": 5,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "strictPressure1v1": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 5.04,
+        "ttkP05": 3,
+        "ttkP50": 4,
+        "ttkP95": 10,
+        "hpLeftMean": 89.3,
+        "hpLeftP05": 78.6,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      }
+    },
+    "lust_skirmish": {
+      "label": "色欲·渴血追击流",
+      "sin": "lust",
+      "std1v1": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 5.42,
+        "ttkP05": 4,
+        "ttkP50": 5,
+        "ttkP95": 7,
+        "hpLeftMean": 90.1,
+        "hpLeftP05": 85.7,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "twin1v1": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "pack1v2": {
+        "n": 100,
+        "winRate": 81,
+        "ttkMean": 6.75,
+        "ttkP05": 5,
+        "ttkP50": 6,
+        "ttkP95": 11,
+        "hpLeftMean": 19,
+        "hpLeftP05": 0,
+        "casualtyRate": 19,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "strictPressure1v1": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 5.43,
+        "ttkP05": 4,
+        "ttkP50": 5,
+        "ttkP95": 8,
+        "hpLeftMean": 90.5,
+        "hpLeftP05": 85.7,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      }
+    },
+    "lust_support": {
+      "label": "色欲·增益续航流(专职辅助)",
+      "sin": "lust",
+      "std1v1": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "twin1v1": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "pack1v2": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "strictPressure1v1": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      }
+    },
+    "sloth_bastion": {
+      "label": "怠惰·叠壳反击流",
+      "sin": "sloth",
+      "std1v1": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 6.53,
+        "ttkP05": 5,
+        "ttkP50": 7,
+        "ttkP95": 7,
+        "hpLeftMean": 100,
+        "hpLeftP05": 100,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "twin1v1": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "pack1v2": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 7.12,
+        "ttkP05": 6,
+        "ttkP50": 7,
+        "ttkP95": 9,
+        "hpLeftMean": 80.1,
+        "hpLeftP05": 42.9,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "strictPressure1v1": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 6.67,
+        "ttkP05": 5,
+        "ttkP50": 7,
+        "ttkP95": 7,
+        "hpLeftMean": 100,
+        "hpLeftP05": 100,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      }
+    },
+    "gluttony_fang": {
+      "label": "暴食·嗜血强攻流",
+      "sin": "gluttony",
+      "std1v1": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 7.05,
+        "ttkP05": 5,
+        "ttkP50": 7,
+        "ttkP95": 11,
+        "hpLeftMean": 91.3,
+        "hpLeftP05": 78.6,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "twin1v1": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "pack1v2": {
+        "n": 100,
+        "winRate": 52,
+        "ttkMean": 8.04,
+        "ttkP05": 5,
+        "ttkP50": 7,
+        "ttkP95": 11,
+        "hpLeftMean": 11.7,
+        "hpLeftP05": 0,
+        "casualtyRate": 48,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "strictPressure1v1": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 6.95,
+        "ttkP05": 5,
+        "ttkP50": 7,
+        "ttkP95": 11,
+        "hpLeftMean": 90.7,
+        "hpLeftP05": 78.6,
+        "casualtyRate": 0,
+        "avgPressureFull": 0.01,
+        "avgPressureStun": 0
+      }
+    },
+    "gloom_erosion": {
+      "label": "忧郁·苦修强攻流",
+      "sin": "gloom",
+      "std1v1": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 6.05,
+        "ttkP05": 5,
+        "ttkP50": 6,
+        "ttkP95": 9,
+        "hpLeftMean": 66.9,
+        "hpLeftP05": 53.6,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "twin1v1": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "pack1v2": {
+        "n": 100,
+        "winRate": 21,
+        "ttkMean": 5.48,
+        "ttkP05": 5,
+        "ttkP50": 5,
+        "ttkP95": 7,
+        "hpLeftMean": 2.2,
+        "hpLeftP05": 0,
+        "casualtyRate": 79,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "strictPressure1v1": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 6.03,
+        "ttkP05": 5,
+        "ttkP50": 6,
+        "ttkP95": 9,
+        "hpLeftMean": 66.5,
+        "hpLeftP05": 53.6,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      }
+    },
+    "gloom_debuffer": {
+      "label": "忧郁·深渊压制流(专职减益)",
+      "sin": "gloom",
+      "std1v1": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "twin1v1": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "pack1v2": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "strictPressure1v1": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      }
+    },
+    "pride_multi": {
+      "label": "傲慢·多重连击流",
+      "sin": "pride",
+      "std1v1": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 7.05,
+        "ttkP05": 5,
+        "ttkP50": 6,
+        "ttkP95": 12,
+        "hpLeftMean": 89.5,
+        "hpLeftP05": 85.7,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "twin1v1": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "pack1v2": {
+        "n": 100,
+        "winRate": 87,
+        "ttkMean": 6.7,
+        "ttkP05": 5,
+        "ttkP50": 6,
+        "ttkP95": 12,
+        "hpLeftMean": 48.7,
+        "hpLeftP05": 0,
+        "casualtyRate": 13,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "strictPressure1v1": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 6.89,
+        "ttkP05": 5,
+        "ttkP50": 6,
+        "ttkP95": 11,
+        "hpLeftMean": 89.9,
+        "hpLeftP05": 85.7,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      }
+    },
+    "pride_single": {
+      "label": "傲慢·无瑕必中流",
+      "sin": "pride",
+      "std1v1": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 6.1,
+        "ttkP05": 5,
+        "ttkP50": 6,
+        "ttkP95": 9,
+        "hpLeftMean": 89.1,
+        "hpLeftP05": 85.7,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "twin1v1": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "pack1v2": {
+        "n": 100,
+        "winRate": 78,
+        "ttkMean": 7.32,
+        "ttkP05": 5,
+        "ttkP50": 6,
+        "ttkP95": 9,
+        "hpLeftMean": 15.1,
+        "hpLeftP05": 0,
+        "casualtyRate": 22,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "strictPressure1v1": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 5.79,
+        "ttkP05": 5,
+        "ttkP50": 5,
+        "ttkP95": 9,
+        "hpLeftMean": 89.9,
+        "hpLeftP05": 85.7,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      }
+    },
+    "envy_hunter": {
+      "label": "嫉妒·追猎爆发流",
+      "sin": "envy",
+      "std1v1": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 6.36,
+        "ttkP05": 4,
+        "ttkP50": 6,
+        "ttkP95": 10,
+        "hpLeftMean": 65.5,
+        "hpLeftP05": 46.4,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "twin1v1": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "pack1v2": {
+        "n": 100,
+        "winRate": 2,
+        "ttkMean": 7,
+        "ttkP05": 7,
+        "ttkP50": 7,
+        "ttkP95": 7,
+        "hpLeftMean": 0.2,
+        "hpLeftP05": 0,
+        "casualtyRate": 98,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "strictPressure1v1": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 6.31,
+        "ttkP05": 4,
+        "ttkP50": 6,
+        "ttkP95": 10,
+        "hpLeftMean": 66.2,
+        "hpLeftP05": 46.4,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      }
+    },
+    "envy_tactical": {
+      "label": "嫉妒·挑拨控场流(专职战术)",
+      "sin": "envy",
+      "std1v1": {
+        "n": 100,
+        "winRate": 57,
+        "ttkMean": 13.44,
+        "ttkP05": 9,
+        "ttkP50": 12,
+        "ttkP95": 19,
+        "hpLeftMean": 19.1,
+        "hpLeftP05": 0,
+        "casualtyRate": 43,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "twin1v1": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "pack1v2": {
+        "n": 100,
+        "winRate": 0,
+        "ttkMean": null,
+        "ttkP05": null,
+        "ttkP50": null,
+        "ttkP95": null,
+        "hpLeftMean": 0,
+        "hpLeftP05": 0,
+        "casualtyRate": 100,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "strictPressure1v1": {
+        "n": 100,
+        "winRate": 61,
+        "ttkMean": 13.3,
+        "ttkP05": 10,
+        "ttkP50": 12,
+        "ttkP95": 19,
+        "hpLeftMean": 20.8,
+        "hpLeftP05": 0,
+        "casualtyRate": 39,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      }
+    }
+  },
+  "teamMarginalResults": {
+    "wrath_burst": {
+      "label": "暴怒·狂战强袭流",
+      "sin": "wrath",
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 12.01,
+      "ttkP05": 9,
+      "ttkP50": 12,
+      "ttkP95": 16,
+      "hpLeftMean": 71.1,
+      "hpLeftP05": 60.7,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "lust_skirmish": {
+      "label": "色欲·渴血追击流",
+      "sin": "lust",
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 10.83,
+      "ttkP05": 9,
+      "ttkP50": 11,
+      "ttkP95": 13,
+      "hpLeftMean": 67.7,
+      "hpLeftP05": 53.6,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "lust_support": {
+      "label": "色欲·增益续航流(专职辅助)",
+      "sin": "lust",
+      "n": 100,
+      "winRate": 98,
+      "ttkMean": 19.6,
+      "ttkP05": 15,
+      "ttkP50": 19,
+      "ttkP95": 25,
+      "hpLeftMean": 59.6,
+      "hpLeftP05": 25,
+      "casualtyRate": 2,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "sloth_bastion": {
+      "label": "怠惰·叠壳反击流",
+      "sin": "sloth",
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 11.94,
+      "ttkP05": 9,
+      "ttkP50": 12,
+      "ttkP95": 16,
+      "hpLeftMean": 73.6,
+      "hpLeftP05": 63.1,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "gluttony_fang": {
+      "label": "暴食·嗜血强攻流",
+      "sin": "gluttony",
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 12.02,
+      "ttkP05": 9,
+      "ttkP50": 13,
+      "ttkP95": 16,
+      "hpLeftMean": 68.9,
+      "hpLeftP05": 58.3,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "gloom_erosion": {
+      "label": "忧郁·苦修强攻流",
+      "sin": "gloom",
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 11.16,
+      "ttkP05": 9,
+      "ttkP50": 11,
+      "ttkP95": 14,
+      "hpLeftMean": 55,
+      "hpLeftP05": 40.5,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "gloom_debuffer": {
+      "label": "忧郁·深渊压制流(专职减益)",
+      "sin": "gloom",
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 12.46,
+      "ttkP05": 10,
+      "ttkP50": 13,
+      "ttkP95": 14,
+      "hpLeftMean": 52,
+      "hpLeftP05": 41.7,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "pride_multi": {
+      "label": "傲慢·多重连击流",
+      "sin": "pride",
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 12.53,
+      "ttkP05": 9,
+      "ttkP50": 13,
+      "ttkP95": 17,
+      "hpLeftMean": 65.1,
+      "hpLeftP05": 52.4,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "pride_single": {
+      "label": "傲慢·无瑕必中流",
+      "sin": "pride",
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 11.64,
+      "ttkP05": 9,
+      "ttkP50": 12,
+      "ttkP95": 15,
+      "hpLeftMean": 65.3,
+      "hpLeftP05": 51.2,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "envy_hunter": {
+      "label": "嫉妒·追猎爆发流",
+      "sin": "envy",
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 11.47,
+      "ttkP05": 9,
+      "ttkP50": 11,
+      "ttkP95": 15,
+      "hpLeftMean": 55.1,
+      "hpLeftP05": 40.5,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "envy_tactical": {
+      "label": "嫉妒·挑拨控场流(专职战术)",
+      "sin": "envy",
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 13.36,
+      "ttkP05": 11,
+      "ttkP50": 14,
+      "ttkP95": 17,
+      "hpLeftMean": 47.2,
+      "hpLeftP05": 29.8,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    }
+  },
+  "teamPure3Stack": {
+    "wrath_burst": {
+      "label": "3× 暴怒·狂战强袭流",
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 13.85,
+      "ttkP05": 10,
+      "ttkP50": 14,
+      "ttkP95": 19,
+      "hpLeftMean": 65.5,
+      "hpLeftP05": 47.6,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "lust_skirmish": {
+      "label": "3× 色欲·渴血追击流",
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 11.75,
+      "ttkP05": 9,
+      "ttkP50": 11,
+      "ttkP95": 15,
+      "hpLeftMean": 78.9,
+      "hpLeftP05": 71.4,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "sloth_bastion": {
+      "label": "3× 怠惰·叠壳反击流",
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 11.23,
+      "ttkP05": 9,
+      "ttkP50": 12,
+      "ttkP95": 12,
+      "hpLeftMean": 88.6,
+      "hpLeftP05": 71.4,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "gluttony_fang": {
+      "label": "3× 暴食·嗜血强攻流",
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 18.3,
+      "ttkP05": 13,
+      "ttkP50": 18,
+      "ttkP95": 23,
+      "hpLeftMean": 83.3,
+      "hpLeftP05": 76.2,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "gloom_erosion": {
+      "label": "3× 忧郁·苦修强攻流",
+      "n": 100,
+      "winRate": 84,
+      "ttkMean": 14.73,
+      "ttkP05": 11,
+      "ttkP50": 15,
+      "ttkP95": 19,
+      "hpLeftMean": 24.6,
+      "hpLeftP05": 0,
+      "casualtyRate": 19,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "pride_multi": {
+      "label": "3× 傲慢·多重连击流",
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 19.47,
+      "ttkP05": 13,
+      "ttkP50": 19,
+      "ttkP95": 27,
+      "hpLeftMean": 76.4,
+      "hpLeftP05": 71.4,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "envy_hunter": {
+      "label": "3× 嫉妒·追猎爆发流",
+      "n": 100,
+      "winRate": 75,
+      "ttkMean": 14.68,
+      "ttkP05": 11,
+      "ttkP50": 15,
+      "ttkP95": 19,
+      "hpLeftMean": 21.4,
+      "hpLeftP05": 0,
+      "casualtyRate": 25,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    }
+  },
+  "archetypeTierResults": {
+    "Hardcore (4牌极化 3-2-2-1 · 最优出牌)": {
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 4.98,
+      "ttkP05": 3,
+      "ttkP50": 4,
+      "ttkP95": 8,
+      "hpLeftMean": 89.4,
+      "hpLeftP05": 78.6,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "Average (5牌常规 3-2-1-1-1 · 合理出牌)": {
+      "n": 100,
+      "winRate": 100,
+      "ttkMean": 8.06,
+      "ttkP05": 6,
+      "ttkP50": 7,
+      "ttkP95": 12,
+      "hpLeftMean": 100,
+      "hpLeftP05": 100,
+      "casualtyRate": 0,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    },
+    "Casual (6牌均摊 3-1-1-1-1-1 · 随意出牌)": {
+      "n": 100,
+      "winRate": 0,
+      "ttkMean": null,
+      "ttkP05": null,
+      "ttkP50": null,
+      "ttkP95": null,
+      "hpLeftMean": 0,
+      "hpLeftP05": 0,
+      "casualtyRate": 100,
+      "avgPressureFull": 0,
+      "avgPressureStun": 0
+    }
+  },
+  "modeSensitivity": {
+    "slash": {
+      "DC8": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 6.55,
+        "ttkP05": 5,
+        "ttkP50": 6,
+        "ttkP95": 9,
+        "hpLeftMean": 100,
+        "hpLeftP05": 100,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "DC10": {
+        "n": 100,
+        "winRate": 99,
+        "ttkMean": 13.01,
+        "ttkP05": 7,
+        "ttkP50": 13,
+        "ttkP95": 22,
+        "hpLeftMean": 100,
+        "hpLeftP05": 100,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "DC12": {
+        "n": 100,
+        "winRate": 27,
+        "ttkMean": 22.78,
+        "ttkP05": 17,
+        "ttkP50": 21,
+        "ttkP95": 29,
+        "hpLeftMean": 100,
+        "hpLeftP05": 100,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      }
+    },
+    "strike": {
+      "DC8": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 7.46,
+        "ttkP05": 5,
+        "ttkP50": 7,
+        "ttkP95": 11,
+        "hpLeftMean": 100,
+        "hpLeftP05": 100,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "DC10": {
+        "n": 100,
+        "winRate": 91,
+        "ttkMean": 16.13,
+        "ttkP05": 9,
+        "ttkP50": 16,
+        "ttkP95": 29,
+        "hpLeftMean": 100,
+        "hpLeftP05": 100,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "DC12": {
+        "n": 100,
+        "winRate": 1,
+        "ttkMean": 25,
+        "ttkP05": 25,
+        "ttkP50": 25,
+        "ttkP95": 25,
+        "hpLeftMean": 100,
+        "hpLeftP05": 100,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      }
+    },
+    "pierce": {
+      "DC8": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 7.11,
+        "ttkP05": 5,
+        "ttkP50": 7,
+        "ttkP95": 9,
+        "hpLeftMean": 100,
+        "hpLeftP05": 100,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "DC10": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 10.19,
+        "ttkP05": 7,
+        "ttkP50": 10,
+        "ttkP95": 13,
+        "hpLeftMean": 100,
+        "hpLeftP05": 100,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      },
+      "DC12": {
+        "n": 100,
+        "winRate": 100,
+        "ttkMean": 13.84,
+        "ttkP05": 10,
+        "ttkP50": 15,
+        "ttkP95": 15,
+        "hpLeftMean": 100,
+        "hpLeftP05": 100,
+        "casualtyRate": 0,
+        "avgPressureFull": 0,
+        "avgPressureStun": 0
+      }
+    }
+  }
+}
