@@ -780,7 +780,7 @@
       // 色欲被动命中回血 & 嫉妒共鸣追伤
       if (sin === "lust" && p.passive?.stats?.sinHitHeal) healPlayer(p, p.passive.stats.sinHitHeal, roundLog);
       if (rStat?.trueDmg && !isDown(foe)) {
-        roundLog.push(`  ▸ 嫉妒共鸣追加雷击：`);
+        roundLog.push(`  ▸ 嫉妒共鸣追加直伤：`);
         damageEnemy(foe, rStat.trueDmg, { trueDmg: true }, roundLog, p);
       }
 

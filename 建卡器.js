@@ -21,38 +21,38 @@ const sinIcon = (sin) => SIN_LABELS[sin]
 
 const SIN_DEFINITIONS = {
   wrath: {
-    keywords: ["狂战", "损血爆发", "范围溅射"],
-    summary: "拒绝忍受不公的怒火。擅长以血换血、残血反扑与无差别横扫。",
+    keywords: ["激愤", "损血爆发", "迁怒波及"],
+    summary: "拒绝忍受不公的炽烈怒意。擅长以血换血、残血反扑与将怒火宣泄至全场。",
     quote: "“若世界不肯让路，那就把它烧成平地。”"
   },
   lust: {
-    keywords: ["渴血", "连结续航", "压力抚慰"],
-    summary: "对生命温度与连结的执着。命中汲取生命、支援队友并平复精神压力。",
+    keywords: ["渴慕", "连结续航", "压力抚慰"],
+    summary: "对生命温度与羁绊的深切执着。命中汲取生机、鼓舞队友并平复精神压力。",
     quote: "“痛楚证明我们还活着，贴近我，别松手。”"
   },
   sloth: {
-    keywords: ["坚壁", "护盾反打", "震颤破防"],
-    summary: "拒绝无谓消耗的厚重壁垒。叠起高额护盾、以盾猛击并强推敌方混乱线。",
+    keywords: ["疏离", "隐忍护盾", "停滞破防"],
+    summary: "拒绝无谓消耗的冷淡与固执。筑起厚重防线、以隐忍蓄势反制并强推敌方混乱线。",
     quote: "“何必急着挥刀？等他们撞碎在墙上就够了。”"
   },
   gluttony: {
-    keywords: ["吞噬", "碎片引擎", "无视护甲"],
-    summary: "永不满足的饥饿熔炉。大量产出公共罪孽碎片供全队开大，吞除敌方增益与护盾。",
+    keywords: ["贪求", "碎片引擎", "无视护甲"],
+    summary: "永不满足的空虚与索取。大量产出公共罪孽碎片供全队显现 E.G.O，并剥夺敌方增益与护盾。",
     quote: "“还不够……把他们的铠甲和希望一并嚼碎！”"
   },
   gloom: {
-    keywords: ["沉沦", "威力压制", "精神直伤"],
-    summary: "浸透骨髓的悲恸低语。直接压低敌人整轮意图威力，为全队创造绝对安全的拼点环境。",
+    keywords: ["悲怆", "威力压制", "精神直伤"],
+    summary: "浸透骨髓的哀伤与消沉。直接压低敌人整轮意图威力，为全队创造绝对安全的拼点环境。",
     quote: "“沉下去吧，在深水里连挥拳的力气都会消失。”"
   },
   pride: {
-    keywords: ["剑心", "拼点霸权", "差值处决"],
-    summary: "不容置疑的绝对技艺。拥有全罪孽最高的拼点补正与突破上限的差值暴击。",
+    keywords: ["傲然", "拼点霸权", "差值处决"],
+    summary: "不容置疑的绝对自信与轻蔑。拥有全罪孽最高的拼点补正与突破上限的差值爆发。",
     quote: "“败者甚至不配让我投出第二颗骰子。”"
   },
   envy: {
-    keywords: ["充能", "过载倾泻", "连锁雷击"],
-    summary: "不甘落后的高压电流。借用自身最强属性或消耗罪孽池碎片，倾泻暴烈的多段追击。",
+    keywords: ["不甘", "艳羡借势", "碎片倾泻"],
+    summary: "不甘落后的攀比与嫉恨。借用自身最强属性或消耗罪孽池碎片，倾泻暴烈的无视耐性追击。",
     quote: "“凭什么只有你能闪耀？把那份力量借我一用！”"
   }
 };
@@ -65,7 +65,7 @@ const SIN_RESONANCE = {
   gluttony: { base: "公共罪孽池额外 +1 颗本色碎片", full: "额外 +2 颗本色碎片", stats: { extraSin: 1 }, fullStats: { extraSin: 2 } },
   gloom:    { base: "所指目标本回合所有意图威力 -1（同目标取最高）", full: "所有意图威力 -2", stats: { foePowerDown: 1 }, fullStats: { foePowerDown: 2 } },
   pride:    { base: "本次拼点威力 +1", full: "本次拼点威力 +2", stats: { power: 1 }, fullStats: { power: 2 } },
-  envy:     { base: "命中后追加 2 点无视耐性的雷击伤", full: "追加 4 点无视耐性的雷击伤", stats: { trueDmg: 2 }, fullStats: { trueDmg: 4 } }
+  envy:     { base: "命中后追加 2 点无视耐性伤害", full: "追加 4 点无视耐性伤害", stats: { trueDmg: 2 }, fullStats: { trueDmg: 4 } }
 };
 
 /* 六维属性定义 */
@@ -153,26 +153,26 @@ const DEFENSE_TYPES = {
   }
 };
 
-/* 七大罪孽词条池（全部带机器可读 stats，当回合立即结算） */
+/* 七大罪孽词条池（全情感/心象命名，不绑定特定武器或元素；带机器可读 stats，当回合立即结算） */
 const SIN_TRAITS = {
   wrath: {
     light: [
-      { id: "wr_l1", label: "狂怒", effect: "本次伤害 +1", stats: { dmg: 1 } },
-      { id: "wr_l2", label: "嗜痛", effect: "若当前 HP > 2，无视护盾自损 2 HP，使本次伤害 +3", stats: { selfHpCost: 2, dmg: 3 } },
-      { id: "wr_l3", label: "余波", effect: "拉线拼赢时，对另一名敌人/部位造成 2 点伤害", stats: { winOnly: true, splashOne: 2 } }
+      { id: "wr_l1", label: "怒意", effect: "本次伤害 +1", stats: { dmg: 1 } },
+      { id: "wr_l2", label: "愤痛", effect: "若当前 HP > 2，无视护盾自损 2 HP，使本次伤害 +3", stats: { selfHpCost: 2, dmg: 3 } },
+      { id: "wr_l3", label: "迁怒", effect: "拉线拼赢时，对另一名敌人/部位造成 2 点伤害", stats: { winOnly: true, splashOne: 2 } }
     ],
     core: [
-      { id: "wr_c1", label: "怒火中烧", effect: "若你当前 HP ≤ 混乱线，本次拼点威力 +1 且伤害 +3", stats: { cond: "hpBelowStagger", power: 1, dmg: 3 } },
-      { id: "wr_c2", label: "舍身猛击", effect: "若当前 HP > 3，无视护盾自损 3 HP，本次拼点威力 +1 且伤害 +3", stats: { selfHpCost: 3, power: 1, dmg: 3 } },
-      { id: "wr_c3", label: "横扫千军", effect: "命中时，对所有其他敌人/部位各造成 3 点伤害", stats: { splashAll: 3 } }
+      { id: "wr_c1", label: "激愤", effect: "若你当前 HP ≤ 混乱线，本次拼点威力 +1 且伤害 +3", stats: { cond: "hpBelowStagger", power: 1, dmg: 3 } },
+      { id: "wr_c2", label: "决绝", effect: "若当前 HP > 3，无视护盾自损 3 HP，本次拼点威力 +1 且伤害 +3", stats: { selfHpCost: 3, power: 1, dmg: 3 } },
+      { id: "wr_c3", label: "暴戾", effect: "命中时，对所有其他敌人/部位各造成 3 点伤害", stats: { splashAll: 3 } }
     ],
     ace: [
-      { id: "wr_a1", label: "血债血偿", effect: "本次伤害 +3；若此击击杀目标或使其陷入【混乱】，你恢复 5 HP", stats: { dmg: 3, onKillOrStagger: { heal: 5 } } },
-      { id: "wr_a2", label: "焦土轰击", effect: "命中后，全场所有其他敌人/部位均受到 4 点暴怒伤害", stats: { splashAll: 4 } }
+      { id: "wr_a1", label: "复仇", effect: "本次伤害 +3；若此击击杀目标或使其陷入【混乱】，你恢复 5 HP", stats: { dmg: 3, onKillOrStagger: { heal: 5 } } },
+      { id: "wr_a2", label: "狂怒", effect: "命中后，全场所有其他敌人/部位均受到 4 点暴怒伤害", stats: { splashAll: 4 } }
     ],
     passive: [
-      { id: "wr_p1", label: "不屈狂血", effect: "回合开始时若你当前 HP ≤ 混乱线，本回合你的所有攻击伤害 +2", stats: { lowHpDmg: 2 } },
-      { id: "wr_p2", label: "复仇余烬", effect: "每当你承受敌方伤害未倒地，你本回合下一次攻击伤害 +2", stats: { hurtDmg: 2 } }
+      { id: "wr_p1", label: "不屈", effect: "回合开始时若你当前 HP ≤ 混乱线，本回合你的所有攻击伤害 +2", stats: { lowHpDmg: 2 } },
+      { id: "wr_p2", label: "记恨", effect: "每当你承受敌方伤害未倒地，你本回合下一次攻击伤害 +2", stats: { hurtDmg: 2 } }
     ],
     egoZayin: [
       { id: "wr_e1", name: "怨愤", effect: "命中后敌方全体本回合受到的后续伤害 +2，且对另一部位宣泄 4 点伤害", stats: { allFoeVuln: 2, splashOne: 4 } },
@@ -181,22 +181,22 @@ const SIN_TRAITS = {
   },
   lust: {
     light: [
-      { id: "lu_l1", label: "汲取", effect: "命中后你恢复 2 HP", stats: { selfHeal: 2 } },
+      { id: "lu_l1", label: "愉悦", effect: "命中后你恢复 2 HP", stats: { selfHeal: 2 } },
       { id: "lu_l2", label: "鼓舞", effect: "打出时，令一名队友本回合下一次拼点威力 +1", stats: { allyBuff: { power: 1 } } },
       { id: "lu_l3", label: "抚慰", effect: "命中后，你或压力最高的一名队友罪孽压力 -1", stats: { allyOrSelfPressureDown: 1 } }
     ],
     core: [
-      { id: "lu_c1", label: "鲜血盛宴", effect: "命中后你恢复 4 HP（若目标正处于【混乱】，改为恢复 6 HP）", stats: { selfHeal: 4, staggerHeal: 6 } },
-      { id: "lu_c2", label: "狂热号令", effect: "打出时，令一名队友获得 3 点本回合护盾且本回合伤害 +2", stats: { allyBuff: { shield: 3, dmg: 2 } } },
-      { id: "lu_c3", label: "放血割裂", effect: "命中后追加 3 点无视耐性的流血直伤", stats: { trueBonusDmg: 3 } }
+      { id: "lu_c1", label: "陶醉", effect: "命中后你恢复 4 HP（若目标正处于【混乱】，改为恢复 6 HP）", stats: { selfHeal: 4, staggerHeal: 6 } },
+      { id: "lu_c2", label: "狂热", effect: "打出时，令一名队友获得 3 点本回合护盾且本回合伤害 +2", stats: { allyBuff: { shield: 3, dmg: 2 } } },
+      { id: "lu_c3", label: "痴迷", effect: "命中后追加 3 点无视耐性伤害", stats: { trueBonusDmg: 3 } }
     ],
     ace: [
-      { id: "lu_a1", label: "生命绽放", effect: "命中后全队存活角色各恢复 4 HP，且你的罪孽压力 -1", stats: { teamHeal: 4, selfPressureDelta: -1 } },
-      { id: "lu_a2", label: "执念缠身", effect: "本次拼点威力 +1；命中后你恢复 5 HP", stats: { power: 1, selfHeal: 5 } }
+      { id: "lu_a1", label: "挚爱", effect: "命中后全队存活角色各恢复 4 HP，且你的罪孽压力 -1", stats: { teamHeal: 4, selfPressureDelta: -1 } },
+      { id: "lu_a2", label: "执念", effect: "本次拼点威力 +1；命中后你恢复 5 HP", stats: { power: 1, selfHeal: 5 } }
     ],
     passive: [
-      { id: "lu_p1", label: "渴血本能", effect: "你的色欲技能每次命中额外使你恢复 1 HP", stats: { sinHitHeal: 1 } },
-      { id: "lu_p2", label: "共鸣脉搏", effect: "每当全队触发色欲共鸣时，你的罪孽压力自动 -1", stats: { resCalm: true } }
+      { id: "lu_p1", label: "悸动", effect: "你的色欲技能每次命中额外使你恢复 1 HP", stats: { sinHitHeal: 1 } },
+      { id: "lu_p2", label: "共情", effect: "每当全队触发色欲共鸣时，你的罪孽压力自动 -1", stats: { resCalm: true } }
     ],
     egoZayin: [
       { id: "lu_e1", name: "渴慕", effect: "命中后全队所有存活角色立即恢复 4 HP，且罪孽压力各 -1", stats: { teamHeal: 4, teamPressureDown: 1 } },
@@ -205,22 +205,22 @@ const SIN_TRAITS = {
   },
   sloth: {
     light: [
-      { id: "sl_l1", label: "蓄甲", effect: "打出时你立即获得 3 点本回合护盾", stats: { selfShield: 3 } },
-      { id: "sl_l2", label: "震击", effect: "判定目标是否跌入【混乱】时，将其混乱线临时视作提高 3 点", stats: { staggerLineBoost: 3 } },
-      { id: "sl_l3", label: "迟缓", effect: "无论成败，交锋后使目标本回合其余未结算意图威力 -1", stats: { foeOtherPowerDownAlways: 1 } }
+      { id: "sl_l1", label: "疏离", effect: "打出时你立即获得 3 点本回合护盾", stats: { selfShield: 3 } },
+      { id: "sl_l2", label: "沉闷", effect: "判定目标是否跌入【混乱】时，将其混乱线临时视作提高 3 点", stats: { staggerLineBoost: 3 } },
+      { id: "sl_l3", label: "懈怠", effect: "无论成败，交锋后使目标本回合其余未结算意图威力 -1", stats: { foeOtherPowerDownAlways: 1 } }
     ],
     core: [
-      { id: "sl_c1", label: "重装壁垒", effect: "打出时你与一名队友各获得 4 点本回合护盾", stats: { selfShield: 4, allyBuff: { shield: 4 } } },
-      { id: "sl_c2", label: "盾牌猛击", effect: "本次伤害额外加上你当前的护盾值（最多 +5）", stats: { dmgFromShield: 5 } },
-      { id: "sl_c3", label: "粉碎震荡", effect: "对已【混乱】目标伤害 +5；对未混乱目标伤害 +2 且无视耐性", stats: { dmg: 2, ignoreResist: true, staggerExtraDmg: 3 } }
+      { id: "sl_c1", label: "避世", effect: "打出时你与一名队友各获得 4 点本回合护盾", stats: { selfShield: 4, allyBuff: { shield: 4 } } },
+      { id: "sl_c2", label: "隐忍", effect: "本次伤害额外加上你当前的护盾值（最多 +5）", stats: { dmgFromShield: 5 } },
+      { id: "sl_c3", label: "冷淡", effect: "对已【混乱】目标伤害 +5；对未混乱目标伤害 +2 且无视耐性", stats: { dmg: 2, ignoreResist: true, staggerExtraDmg: 3 } }
     ],
     ace: [
-      { id: "sl_a1", label: "不动明王", effect: "打出时先获得 6 点本回合护盾，且本次伤害额外 +4", stats: { selfShield: 6, dmg: 4 } },
-      { id: "sl_a2", label: "大地震颤", effect: "拉线拼赢后，震碎目标另一条普通意图（对 Boss 躯干改为使其余意图威力 -2）", stats: { winOnly: true, breakExtraIntent: true } }
+      { id: "sl_a1", label: "固执", effect: "打出时先获得 6 点本回合护盾，且本次伤害额外 +4", stats: { selfShield: 6, dmg: 4 } },
+      { id: "sl_a2", label: "停滞", effect: "拉线拼赢后，直接瓦解目标另一条普通意图（对 Boss 躯干改为使其余意图威力 -2）", stats: { winOnly: true, breakExtraIntent: true } }
     ],
     passive: [
-      { id: "sl_p1", label: "岩层护甲", effect: "每回合开始时，你自动获得 2 点本回合护盾", stats: { roundStartShield: 2 } },
-      { id: "sl_p2", label: "钝感躯体", effect: "你的混乱线降低 2 点（更不容易陷入混乱）", stats: { staggerLineDown: 2 } }
+      { id: "sl_p1", label: "淡漠", effect: "每回合开始时，你自动获得 2 点本回合护盾", stats: { roundStartShield: 2 } },
+      { id: "sl_p2", label: "钝感", effect: "你的混乱线降低 2 点（更不容易陷入混乱）", stats: { staggerLineDown: 2 } }
     ],
     egoZayin: [
       { id: "sl_e1", name: "漠然", effect: "打出时全队获得 5 点本回合护盾，且本次将目标混乱线视作提高 6 点", stats: { teamShield: 5, staggerLineBoost: 6 } },
@@ -229,22 +229,22 @@ const SIN_TRAITS = {
   },
   gluttony: {
     light: [
-      { id: "gl_l1", label: "丰饶", effect: "打出时往公共罪孽池额外 +1 颗暴食碎片", stats: { gainSameSin: 1 } },
-      { id: "gl_l2", label: "啃噬", effect: "本次伤害无视目标的护盾与耐性", stats: { ignoreShield: true, ignoreResist: true } },
-      { id: "gl_l3", label: "餐前饮", effect: "打出时你立即恢复 2 HP", stats: { selfHealStart: 2 } }
+      { id: "gl_l1", label: "渴求", effect: "打出时往公共罪孽池额外 +1 颗暴食碎片", stats: { gainSameSin: 1 } },
+      { id: "gl_l2", label: "占有", effect: "本次伤害无视目标的护盾与耐性", stats: { ignoreShield: true, ignoreResist: true } },
+      { id: "gl_l3", label: "餍足", effect: "打出时你立即恢复 2 HP", stats: { selfHealStart: 2 } }
     ],
     core: [
-      { id: "gl_c1", label: "暴食熔炉", effect: "打出时往公共罪孽池额外产出 2 颗主导罪孽颜色的碎片", stats: { gainCoreSin: 2 } },
-      { id: "gl_c2", label: "吞吃入腹", effect: "本次拼点威力 +1；抹除目标 1 条增益意图或其全部护盾并恢复你 5 HP；若皆无则本次伤害 +3", stats: { power: 1, eatBuffOrShield: { heal: 5, altDmg: 3 } } },
-      { id: "gl_c3", label: "腐蚀胃液", effect: "命中后，目标本回合受到的所有后续伤害 +2", stats: { foeVuln: 2 } }
+      { id: "gl_c1", label: "贪欲", effect: "打出时往公共罪孽池额外产出 2 颗主导罪孽颜色的碎片", stats: { gainCoreSin: 2 } },
+      { id: "gl_c2", label: "索取", effect: "本次拼点威力 +1；抹除目标 1 条增益意图或其全部护盾并恢复你 5 HP；若皆无则本次伤害 +3", stats: { power: 1, eatBuffOrShield: { heal: 5, altDmg: 3 } } },
+      { id: "gl_c3", label: "空虚", effect: "命中后，目标本回合受到的所有后续伤害 +2", stats: { foeVuln: 2 } }
     ],
     ace: [
-      { id: "gl_a1", label: "饕餮盛宴", effect: "若此击击杀目标或破坏部位，恢复 6 HP 并产 3 颗主导色碎片；否则本次伤害 +4", stats: { onKillOrStagger: { heal: 6, coreSin: 3, altDmgIfNoKill: 4 } } },
-      { id: "gl_a2", label: "暴食倾泻", effect: "自动消耗公共池最多 2 颗任意碎片（含暴食），每颗使本次拼点威力 +1、伤害 +2、你恢复 2 HP", stats: { spendPool: { max: 2, perPower: 1, perDmg: 2, perHeal: 2 } } }
+      { id: "gl_a1", label: "贪婪", effect: "若此击击杀目标或破坏部位，恢复 6 HP 并产 3 颗主导色碎片；否则本次伤害 +4", stats: { onKillOrStagger: { heal: 6, coreSin: 3, altDmgIfNoKill: 4 } } },
+      { id: "gl_a2", label: "放纵", effect: "自动消耗公共池最多 2 颗任意碎片（含暴食），每颗使本次拼点威力 +1、伤害 +2、你恢复 2 HP", stats: { spendPool: { max: 2, perPower: 1, perDmg: 2, perHeal: 2 } } }
     ],
     passive: [
-      { id: "gl_p1", label: "应急储备", effect: "战斗第 1 回合开始时，自动往公共罪孽池放入 1 颗你的主导罪孽碎片", stats: { battleStartSin: 1 } },
-      { id: "gl_p2", label: "消化循环", effect: "每当你通过技能恢复 HP 时，恢复量额外 +1", stats: { healPlus: 1 } }
+      { id: "gl_p1", label: "私心", effect: "战斗第 1 回合开始时，自动往公共罪孽池放入 1 颗你的主导罪孽碎片", stats: { battleStartSin: 1 } },
+      { id: "gl_p2", label: "满足", effect: "每当你通过技能恢复 HP 时，恢复量额外 +1", stats: { healPlus: 1 } }
     ],
     egoZayin: [
       { id: "gl_e1", name: "贪求", effect: "抹除目标所有增益意图与护盾，命中后恢复你 6 HP 并返还 2 颗主导罪孽碎片", stats: { stripAll: true, selfHeal: 6, refundSin: 2 } },
@@ -253,22 +253,22 @@ const SIN_TRAITS = {
   },
   gloom: {
     light: [
-      { id: "gm_l1", label: "低语", effect: "本次拼点时，敌方该条意图威力 -1", stats: { foePowerDown: 1 } },
-      { id: "gm_l2", label: "侵蚀", effect: "命中后，目标本回合无法恢复 HP 或获得护盾", stats: { foeNoHeal: true } },
-      { id: "gm_l3", label: "苦修", effect: "若距离满压至少差 2 格，承受 1 点压力使本次伤害 +3", stats: { selfPressureCost: 1, dmg: 3 } }
+      { id: "gm_l1", label: "哀叹", effect: "本次拼点时，敌方该条意图威力 -1", stats: { foePowerDown: 1 } },
+      { id: "gm_l2", label: "颓丧", effect: "命中后，目标本回合无法恢复 HP 或获得护盾", stats: { foeNoHeal: true } },
+      { id: "gm_l3", label: "自责", effect: "若距离满压至少差 2 格，承受 1 点压力使本次伤害 +3", stats: { selfPressureCost: 1, dmg: 3 } }
     ],
     core: [
-      { id: "gm_c1", label: "精神压垮", effect: "命中后，目标本回合所有尚未结算的意图威力全部 -2", stats: { foePowerDownHit: 2 } },
-      { id: "gm_c2", label: "沉沦溃散", effect: "命中后追加 3 点无视耐性的精神直伤", stats: { trueBonusDmg: 3 } },
-      { id: "gm_c3", label: "绝望共担", effect: "打出时你的罪孽压力 -1，且目标本回合造成的伤害 -2", stats: { selfPressureDelta: -1, foeDmgDealtDown: 2 } }
+      { id: "gm_c1", label: "消沉", effect: "命中后，目标本回合所有尚未结算的意图威力全部 -2", stats: { foePowerDownHit: 2 } },
+      { id: "gm_c2", label: "哀伤", effect: "命中后追加 3 点无视耐性的精神直伤", stats: { trueBonusDmg: 3 } },
+      { id: "gm_c3", label: "绝望", effect: "打出时你的罪孽压力 -1，且目标本回合造成的伤害 -2", stats: { selfPressureDelta: -1, foeDmgDealtDown: 2 } }
     ],
     ace: [
-      { id: "gm_a1", label: "深渊凝视", effect: "本次拼点敌方威力 -2；命中后目标其余意图威力 -2 且受后续伤害 +2", stats: { foePowerDown: 2, foePowerDownHit: 2, foeVuln: 2 } },
-      { id: "gm_a2", label: "悲恸洪流", effect: "命中后对敌方全体（含所有部位）各追加 3 点无视耐性的精神伤害", stats: { splashAllTrue: 3 } }
+      { id: "gm_a1", label: "悲恸", effect: "本次拼点敌方威力 -2；命中后目标其余意图威力 -2 且受后续伤害 +2", stats: { foePowerDown: 2, foePowerDownHit: 2, foeVuln: 2 } },
+      { id: "gm_a2", label: "哀恸", effect: "命中后对敌方全体（含所有部位）各追加 3 点无视耐性的精神伤害", stats: { splashAllTrue: 3 } }
     ],
     passive: [
-      { id: "gm_p1", label: "麻木心防", effect: "你的罪孽压力上限额外 +1", stats: { pressureCapBonus: 1 } },
-      { id: "gm_p2", label: "低气压场", effect: "你的忧郁技能拉线拼赢时，额外削减目标本回合造成的伤害 -1", stats: { gloomWinWeak: 1 } }
+      { id: "gm_p1", label: "麻木", effect: "你的罪孽压力上限额外 +1", stats: { pressureCapBonus: 1 } },
+      { id: "gm_p2", label: "郁结", effect: "你的忧郁技能拉线拼赢时，额外削减目标本回合造成的伤害 -1", stats: { gloomWinWeak: 1 } }
     ],
     egoZayin: [
       { id: "gm_e1", name: "悲怆", effect: "敌方全体本回合所有意图威力 -2，且命中目标受到的后续伤害 +2", stats: { allFoePowerDown: 2, foeVuln: 2 } },
@@ -277,22 +277,22 @@ const SIN_TRAITS = {
   },
   pride: {
     light: [
-      { id: "pr_l1", label: "精准", effect: "本次拼点威力 +1", stats: { power: 1 } },
-      { id: "pr_l2", label: "呼吸法", effect: "若你当前满血或拥有护盾，本次伤害 +2", stats: { cond: "fullOrShield", dmg: 2 } },
-      { id: "pr_l3", label: "蔑视", effect: "拉线拼点获胜时（单方面偷袭不计），本次伤害 +2", stats: { cond: "clashed", dmg: 2 } }
+      { id: "pr_l1", label: "自信", effect: "本次拼点威力 +1", stats: { power: 1 } },
+      { id: "pr_l2", label: "从容", effect: "若你当前满血或拥有护盾，本次伤害 +2", stats: { cond: "fullOrShield", dmg: 2 } },
+      { id: "pr_l3", label: "轻蔑", effect: "拉线拼点获胜时（单方面偷袭不计），本次伤害 +2", stats: { cond: "clashed", dmg: 2 } }
     ],
     core: [
-      { id: "pr_c1", label: "无瑕剑心", effect: "若你当前 HP 高于混乱线，本次拼点威力 +2", stats: { cond: "hpAboveStagger", power: 2 } },
-      { id: "pr_c2", label: "致命暴击", effect: "差值加伤封顶提至 +6，且拼赢时差值保底按 2 计算", stats: { marginCap: 6, minMargin: 2 } },
-      { id: "pr_c3", label: "完美计算", effect: "本次拼点可放弃投骰，直接将 1D6 出目固定视为 4", stats: { fixedRoll: 4 } }
+      { id: "pr_c1", label: "傲然", effect: "若你当前 HP 高于混乱线，本次拼点威力 +2", stats: { cond: "hpAboveStagger", power: 2 } },
+      { id: "pr_c2", label: "傲视", effect: "差值加伤封顶提至 +6，且拼赢时差值保底按 2 计算", stats: { marginCap: 6, minMargin: 2 } },
+      { id: "pr_c3", label: "笃定", effect: "本次拼点可放弃投骰，直接将 1D6 出目固定视为 4", stats: { fixedRoll: 4 } }
     ],
     ace: [
-      { id: "pr_a1", label: "君临处决", effect: "本次拼点威力 +2；差值加伤封顶提至 +6 且每点差值双倍加伤", stats: { power: 2, marginCap: 6, doubleMargin: true } },
-      { id: "pr_a2", label: "断罪一闪", effect: "拼赢且差值 ≥ 3 时，顺势斩断同一目标另一条威力低于你本次拼点值的普通意图", stats: { winOnly: true, severWeakIntent: 3 } }
+      { id: "pr_a1", label: "自负", effect: "本次拼点威力 +2；差值加伤封顶提至 +6 且每点差值双倍加伤", stats: { power: 2, marginCap: 6, doubleMargin: true } },
+      { id: "pr_a2", label: "蔑视", effect: "拼赢且差值 ≥ 3 时，顺势瓦解同一目标另一条威力低于你本次拼点值的普通意图", stats: { winOnly: true, severWeakIntent: 3 } }
     ],
     passive: [
-      { id: "pr_p1", label: "剑豪呼吸", effect: "每回合你第 1 次拉线拼点获胜时，最终伤害额外 +1", stats: { firstWinDmg: 1 } },
-      { id: "pr_p2", label: "高傲姿态", effect: "满血状态下你的守备技能（格挡/闪避/反击）数值 +1", stats: { fullHpDefBonus: 1 } }
+      { id: "pr_p1", label: "自豪", effect: "每回合你第 1 次拉线拼点获胜时，最终伤害额外 +1", stats: { firstWinDmg: 1 } },
+      { id: "pr_p2", label: "孤高", effect: "满血状态下你的守备技能（格挡/闪避/反击）数值 +1", stats: { fullHpDefBonus: 1 } }
     ],
     egoZayin: [
       { id: "pr_e1", name: "狂妄", effect: "本次 E.G.O 拼点威力额外 +2（共+5），且差值加伤无上限", stats: { power: 2, unlimitMargin: true } },
@@ -301,22 +301,22 @@ const SIN_TRAITS = {
   },
   envy: {
     light: [
-      { id: "en_l1", label: "蓄电", effect: "若公共罪孽池中已有 ≥ 3 颗碎片，本次伤害 +2", stats: { cond: "poolAtLeast3", dmg: 2 } },
-      { id: "en_l2", label: "借势", effect: "若你的排线出手顺位不在 1 号位，本次拼点威力 +1", stats: { cond: "notFirstSlot", power: 1 } },
-      { id: "en_l3", label: "电弧", effect: "拉线拼赢时，对目标追加 2 点无视耐性的雷击伤", stats: { winOnly: true, trueBonusDmg: 2 } }
+      { id: "en_l1", label: "觊觎", effect: "若公共罪孽池中已有 ≥ 3 颗碎片，本次伤害 +2", stats: { cond: "poolAtLeast3", dmg: 2 } },
+      { id: "en_l2", label: "攀比", effect: "若你的排线出手顺位不在 1 号位，本次拼点威力 +1", stats: { cond: "notFirstSlot", power: 1 } },
+      { id: "en_l3", label: "妒意", effect: "拉线拼赢时，对目标追加 2 点无视耐性伤害", stats: { winOnly: true, trueBonusDmg: 2 } }
     ],
     core: [
-      { id: "en_c1", label: "过载释放", effect: "若池中有碎片，消耗 1 颗任意碎片使本次拼点威力 +1、伤害 +3", stats: { spendPool: { max: 1, perPower: 1, perDmg: 3, perHeal: 0 } } },
-      { id: "en_c2", label: "模仿映射", effect: "本次拼点改用你六维中最高的那项属性，且伤害 +2", stats: { useBestAttr: true, dmg: 2 } },
-      { id: "en_c3", label: "连锁闪电", effect: "命中后对目标追加 2 点伤害，并对另一名敌人/部位造成 3 点伤害", stats: { dmg: 2, splashOne: 3 } }
+      { id: "en_c1", label: "焦躁", effect: "若池中有碎片，消耗 1 颗任意碎片使本次拼点威力 +1、伤害 +3", stats: { spendPool: { max: 1, perPower: 1, perDmg: 3, perHeal: 0 } } },
+      { id: "en_c2", label: "艳羡", effect: "本次拼点改用你六维中最高的那项属性，且伤害 +2", stats: { useBestAttr: true, dmg: 2 } },
+      { id: "en_c3", label: "猜忌", effect: "命中后对目标追加 2 点伤害，并对另一名敌人/部位造成 3 点伤害", stats: { dmg: 2, splashOne: 3 } }
     ],
     ace: [
-      { id: "en_a1", label: "超电磁炮", effect: "消耗公共池最多 2 颗非嫉妒碎片，每颗使本次拼点威力 +1、伤害 +2（满额 +2威力/+4伤）", stats: { spendPool: { max: 2, excludeSin: "envy", perPower: 1, perDmg: 2, perHeal: 0 } } },
-      { id: "en_a2", label: "嫉恨追猎", effect: "若目标当前剩余 HP 数字高于你，本次拼点威力 +1 且伤害 +4", stats: { cond: "foeHpAboveSelf", power: 1, dmg: 4 } }
+      { id: "en_a1", label: "嫉恨", effect: "消耗公共池最多 2 颗非嫉妒碎片，每颗使本次拼点威力 +1、伤害 +2（满额 +2威力/+4伤）", stats: { spendPool: { max: 2, excludeSin: "envy", perPower: 1, perDmg: 2, perHeal: 0 } } },
+      { id: "en_a2", label: "忿恨", effect: "若目标当前剩余 HP 数字高于你，本次拼点威力 +1 且伤害 +4", stats: { cond: "foeHpAboveSelf", power: 1, dmg: 4 } }
     ],
     passive: [
-      { id: "en_p1", label: "静电回路", effect: "每当你在一个技能或 E.G.O 中消耗罪孽碎片时（单次行动限触发 1 次），立即获得 3 点本回合护盾", stats: { spendSinShield: 3 } },
-      { id: "en_p2", label: "争锋之心", effect: "对当前 HP 高于你的敌人进行拉线拼点时，伤害额外 +1", stats: { higherHpDmg: 1 } }
+      { id: "en_p1", label: "戒心", effect: "每当你在一个技能或 E.G.O 中消耗罪孽碎片时（单次行动限触发 1 次），立即获得 3 点本回合护盾", stats: { spendSinShield: 3 } },
+      { id: "en_p2", label: "好胜", effect: "对当前 HP 高于你的敌人进行拉线拼点时，伤害额外 +1", stats: { higherHpDmg: 1 } }
     ],
     egoZayin: [
       { id: "en_e1", name: "不甘", effect: "命中后为全队所有后手行动提供本回合拼点威力 +2、伤害 +2", stats: { teamNextBuff: { power: 2, dmg: 2 } } },
@@ -625,7 +625,7 @@ function buildData() {
   const t1 = findSinTrait(pot, "light", state.skills.s1.traitId);
   const s1 = {
     slot: "s1", slotLabel: "一技能",
-    name: state.skills.s1.name.trim() || `${SIN_LABELS[pot]}·${m1.label}Ⅰ`,
+    name: state.skills.s1.name.trim() || `${SIN_LABELS[pot]}·${t1 ? t1.label : m1.label}`,
     sin: pot, sinLabel: SIN_LABELS[pot],
     mode: m1.key, modeLabel: m1.label, attr: m1.attr,
     skillPower: 0,
@@ -641,7 +641,7 @@ function buildData() {
   const t2l = uptie >= 3 ? findSinTrait(sec, "light", state.skills.s2.extraLightId) : null;
   const s2 = {
     slot: "s2", slotLabel: "二技能",
-    name: state.skills.s2.name.trim() || `${SIN_LABELS[sec]}·${m2.label}Ⅱ`,
+    name: state.skills.s2.name.trim() || `${SIN_LABELS[sec]}·${t2c ? t2c.label : m2.label}`,
     sin: sec, sinLabel: SIN_LABELS[sec],
     mode: m2.key, modeLabel: m2.label, attr: m2.attr,
     skillPower: 1 + gearSum("s2Power"),
@@ -659,7 +659,7 @@ function buildData() {
   const s4Cd = (uptie >= 4 && state.skills.s3.s4Awaken === "cd") ? 1 : 2;
   const s3 = {
     slot: "s3", slotLabel: "三技能",
-    name: state.skills.s3.name.trim() || `${SIN_LABELS[core]}·${m3.label}Ⅲ`,
+    name: state.skills.s3.name.trim() || `${SIN_LABELS[core]}·${t3a ? t3a.label : m3.label}`,
     sin: core, sinLabel: SIN_LABELS[core],
     mode: m3.key, modeLabel: m3.label, attr: m3.attr,
     skillPower: 2 + s4Pwr + gearSum("s3Power"),
@@ -1085,9 +1085,9 @@ if (stageCard) {
             <b>一技能（常用技 · ${SIN_LABELS[pot]} · 无冷却）</b>
             <span class="skill-formula">.r 1d6+${d.skills[0].clashBonus} ｜ 基础伤 ${d.skills[0].baseDmg}</span>
           </div>
-          <input type="text" data-sname="s1" placeholder="自定义招式名（留空默认：${SIN_LABELS[pot]}·${PHYS_MODES[state.skills.s1.mode].label}Ⅰ）" value="${escapeHtml(state.skills.s1.name)}" style="margin-bottom:10px">
+          <input type="text" data-sname="s1" placeholder="自定义招式名（留空默认：${escapeHtml(SIN_LABELS[pot] + "·" + (findSinTrait(pot, "light", state.skills.s1.traitId)?.label || PHYS_MODES[state.skills.s1.mode].label))}）" value="${escapeHtml(state.skills.s1.name)}" style="margin-bottom:10px">
           ${modeSelector("s1", state.skills.s1.mode)}
-          <div class="hint">选择 1 条【${SIN_LABELS[pot]}·轻词条】：</div>
+          <div class="hint">选择 1 条【${SIN_LABELS[pot]}·轻情感词条】：</div>
           ${traitCards(SIN_TRAITS[pot].light, state.skills.s1.traitId, "s1")}
         </div>
 
@@ -1098,14 +1098,14 @@ if (stageCard) {
             <b>二技能（主力技 · ${SIN_LABELS[sec]} · 冷却 1 回合）</b>
             <span class="skill-formula">.r 1d6+${d.skills[1].clashBonus} ｜ 基础伤 ${d.skills[1].baseDmg}</span>
           </div>
-          <input type="text" data-sname="s2" placeholder="自定义招式名（留空默认：${SIN_LABELS[sec]}·${PHYS_MODES[state.skills.s2.mode].label}Ⅱ）" value="${escapeHtml(state.skills.s2.name)}" style="margin-bottom:10px">
+          <input type="text" data-sname="s2" placeholder="自定义招式名（留空默认：${escapeHtml(SIN_LABELS[sec] + "·" + (findSinTrait(sec, "core", state.skills.s2.traitId)?.label || PHYS_MODES[state.skills.s2.mode].label))}）" value="${escapeHtml(state.skills.s2.name)}" style="margin-bottom:10px">
           ${modeSelector("s2", state.skills.s2.mode)}
-          <div class="hint">选择 1 条【${SIN_LABELS[sec]}·核心词条】：</div>
+          <div class="hint">选择 1 条【${SIN_LABELS[sec]}·核心情感词条】：</div>
           ${traitCards(SIN_TRAITS[sec].core, state.skills.s2.traitId, "s2core")}
           ${state.uptie >= 3 ? `
-            <div class="hint" style="margin-top:12px;color:var(--accent-2)">★ Ⅲ阶同期解锁：为二技能额外加选 1 条【${SIN_LABELS[sec]}·轻词条】：</div>
+            <div class="hint" style="margin-top:12px;color:var(--accent-2)">★ Ⅲ阶同期解锁：为二技能额外加选 1 条【${SIN_LABELS[sec]}·轻情感词条】：</div>
             ${traitCards(SIN_TRAITS[sec].light, state.skills.s2.extraLightId, "s2light")}
-          ` : `<p class="hint">（升至 Ⅲ 阶同期后，一/二/三技能伤害各 +1，且此处可额外多镶嵌 1 条轻词条）</p>`}
+          ` : `<p class="hint">（升至 Ⅲ 阶同期后，一/二/三技能伤害各 +1，且此处可额外多镶嵌 1 条轻情感词条）</p>`}
         </div>
 
         <!-- 三技能 -->
@@ -1115,17 +1115,17 @@ if (stageCard) {
             <b>三技能（王牌技 · ${SIN_LABELS[core]} · 冷却 ${d.skills[2].cd} 回合）</b>
             <span class="skill-formula">.r 1d6+${d.skills[2].clashBonus} ｜ 基础伤 ${d.skills[2].baseDmg}</span>
           </div>
-          <input type="text" data-sname="s3" placeholder="自定义招式名（留空默认：${SIN_LABELS[core]}·${PHYS_MODES[state.skills.s3.mode].label}Ⅲ）" value="${escapeHtml(state.skills.s3.name)}" style="margin-bottom:10px">
+          <input type="text" data-sname="s3" placeholder="自定义招式名（留空默认：${escapeHtml(SIN_LABELS[core] + "·" + (findSinTrait(core, "ace", state.skills.s3.aceId)?.label || PHYS_MODES[state.skills.s3.mode].label))}）" value="${escapeHtml(state.skills.s3.name)}" style="margin-bottom:10px">
           ${modeSelector("s3", state.skills.s3.mode)}
-          <div class="hint">① 选择 1 条【${SIN_LABELS[core]}·核心词条】：</div>
+          <div class="hint">① 选择 1 条【${SIN_LABELS[core]}·核心情感词条】：</div>
           ${traitCards(SIN_TRAITS[core].core, state.skills.s3.coreId, "s3core")}
-          <div class="hint" style="margin-top:10px">② 选择 1 条【${SIN_LABELS[core]}·王牌词条】：</div>
+          <div class="hint" style="margin-top:10px">② 选择 1 条【${SIN_LABELS[core]}·王牌情感词条】：</div>
           ${traitCards(SIN_TRAITS[core].ace, state.skills.s3.aceId, "s3ace")}
           ${state.uptie >= 4 ? `
             <div class="hint" style="margin-top:12px;color:var(--accent-2)">★ Ⅳ阶同期觉醒方向（二选一）：</div>
             <div class="opt-row" style="margin-top:6px">
-              <div class="opt${state.skills.s3.s4Awaken === "power" ? " sel" : ""}" data-s4="power"><b>极意突破</b><small>三技能拼点威力额外 +1</small></div>
-              <div class="opt${state.skills.s3.s4Awaken === "cd" ? " sel" : ""}" data-s4="cd"><b>高频回转</b><small>三技能冷却从 2 回合缩至 1 回合</small></div>
+              <div class="opt${state.skills.s3.s4Awaken === "power" ? " sel" : ""}" data-s4="power"><b>执念升华</b><small>三技能拼点威力额外 +1</small></div>
+              <div class="opt${state.skills.s3.s4Awaken === "cd" ? " sel" : ""}" data-s4="cd"><b>心流涌动</b><small>三技能冷却从 2 回合缩至 1 回合</small></div>
             </div>
           ` : ""}
         </div>

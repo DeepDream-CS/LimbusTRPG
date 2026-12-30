@@ -18,9 +18,9 @@
 
 1. **`建卡器.js` 是全部规则数据的唯一来源**。`战斗器.html`、`敌人制作器.html`、`题库.html` 均先加载 `建卡器.js` 再加载各自脚本，零重复规则表。
 2. **`建卡器.js` 末尾的所有 DOM 绑定与初始化必须包裹在 `if (stageCard) { ... }` 内**。其余三页没有 `#stageCard`，加载时仅注入全局常量与纯函数，不读写建卡存档、不触发向导渲染。
-3. **修改 CSS 或任意 JS 后，同步递增四个 HTML 中的 `?v=N`**（当前为 `?v=4`）：
+3. **修改 CSS 或任意 JS 后，同步递增四个 HTML 中的 `?v=N`**（当前为 `?v=5`）：
    ```bash
-   sed -i 's/?v=4"/?v=5"/g' index.html 战斗器.html 敌人制作器.html 题库.html
+   sed -i 's/?v=5"/?v=6"/g' index.html 战斗器.html 敌人制作器.html 题库.html
    ```
 4. **存档键严格隔离**：
    - 2.0 建卡器：`localStorage("limbus-trpg-v2-character")`
